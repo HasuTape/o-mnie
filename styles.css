@@ -1,0 +1,110 @@
+/* Minimalistyczny fioletowo-cyjanowy styl z ładną czcionką (Poppins)
+   - centrowanie głównego bloku
+   - delikatna karta z lekkim blur/emfazy
+*/
+
+/* Reset/box sizing */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* vertical center */
+    justify-content: center; /* horizontal center */
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #6a00f4 0%, #00e5d4 100%); /* fiolet -> cyjan */
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.site-header {
+    width: clamp(280px, 60%, 900px);
+    background: rgba(255,255,255,0.06); /* subtle card */
+    border-radius: 14px;
+    padding: 28px 28px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(9, 10, 12, 0.35);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+}
+
+/* Positioning for language switch */
+.site-header { position: relative; }
+.lang-switch {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    gap: 8px;
+}
+.lang-switch button {
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.95);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.lang-switch button[aria-pressed="true"]{
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.10));
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18) inset;
+}
+.lang-switch button:focus{ outline: 2px solid rgba(165,255,240,0.18); outline-offset: 2px; }
+
+/* Fade transition for content when changing language */
+.content {
+    transition: opacity 260ms ease, transform 260ms ease;
+}
+.content.hidden {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+.content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.site-header h1 {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.site-header p {
+    margin: 0;
+    line-height: 1.5;
+    font-weight: 300;
+    color: rgba(255,255,255,0.92);
+    font-size: 0.96rem;
+}
+
+.site-header a {
+    color: #a5fff0; /* light cyjan */
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px dashed rgba(165,255,240,0.15);
+}
+
+.site-header a:hover,
+.site-header a:focus {
+    color: #00e5d4;
+    border-bottom-color: rgba(0,229,212,0.35);
+}
+
+@media (max-width: 520px) {
+    .site-header { padding: 20px; }
+    .site-header p { font-size: 0.95rem; }
+}
+
+/* Small accessibility tweak: prefer-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

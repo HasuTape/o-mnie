@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HasuTape</title>
+    <!-- Nice sans-serif font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    </head>
+    <body>
+        <div class="site-header">
+            <!-- Language switcher: buttons toggle visible language. See script.js for behavior. -->
+            <div class="lang-switch" role="tablist" aria-label="Language switch">
+                <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" data-lang="pl" aria-pressed="false">PL</button>
+            </div>
+
+            <div class="content fade">
+                <h1 data-i18n="title">HasuTape</h1>
+                <p data-i18n="intro">Loading…</p>
+            </div>
+
+            <!-- Instructions: translations are loaded from JSON files (./en.json, ./pl.json).
+                 To add a language:
+                 - create a new JSON file with ISO code as filename (e.g. de.json)
+                 - add a button in .lang-switch with data-lang="de"
+                 - add translations for keys used (title, intro, ...)
+            -->
+        </div>
+    </body>
+</html>
